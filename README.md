@@ -1,11 +1,71 @@
-<div align="center">
+# أنا زرّ (I Am a Button)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+لعبة متصفح تفاعلية ساخرة تكسر الجدار الرابع، تهرب فيها بصفتك زرّاً أزرق واعياً عالقاً داخل سلسلة من صفحات الويب العدائية—من نماذج التسجيل المملوءة بالكوكيز، إلى متاجر العروض الوهمية، وصفحة ٤٠٤ المنهارة، ولوحة الإدارة المتجمدة، وحتى مواجهة مؤشر المشرف داخل وحدة التحكم—قبل أن تكتشف مصيرك الحقيقي.
 
-  <h1>Built with AI Studio</h2>
+> **[العب أونلاين الآن — ضع رابط GitHub Pages هنا بعد النشر](https://USERNAME.github.io/REPO/)**
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+![لقطة شاشة من اللعبة — مكان مخصص لصورة اللعب](./docs/screenshot-placeholder.png)
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+---
 
-</div>
+## طريقة اللعب والتحكم
+
+الهدف في كل صفحة هو جمع عدد محدد من **الروابط التشعبية (`<a>`)** لفتح **بوابة الخروج الخضراء** والهروب إلى الصفحة التالية مع الحفاظ على نقاط المتانة الخمس.
+
+### على سطح المكتب (Keyboard)
+- **الحركة:** مفاتيح الأسهم أو `W A S D`
+- **الاندفاع (Dash):** مفتاح `Space` أو `Shift` (مع نصف ثانية من المناعة وفترة شحن ٢.٥ ثانية)
+- **الإيقاف المؤقت:** مفتاح `Esc` أو `P`
+
+### على الجوال والشاشات اللمسية (Touch)
+- **الحركة:** عصا التحكم الافتراضية على الجانب الأيمن من الشاشة
+- **الاندفاع:** زر الاندفاع الكبير على الجانب الأيسر (يدعم اللمس المتعدد)
+
+---
+
+## التشغيل المحلي
+
+تأكّد من تثبيت **Node.js 20+** ثم نفّذ الأوامر التالية:
+
+```bash
+npm install
+npm run dev
+```
+
+ولبناء نسخة الإنتاج أو تشغيل الاختبارات والتحقق من الكود:
+
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+---
+
+## النشر على GitHub Pages
+
+١. أنشئ مستودعاً جديداً على GitHub (مثلاً باسم `i-am-a-button`).
+٢. ارفع المشروع من جهازك بالأوامر التالية:
+
+```bash
+git init
+git add .
+git commit -m "Initial release: أنا زرّ"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPO.git
+git push -u origin main
+```
+
+٣. من صفحة المستودع على GitHub انتقل إلى:
+   **Settings → Pages → Source** واختر **GitHub Actions**.
+
+### شرح إعداد المسار الفرعي (`base`)
+تقرأ اللعبة مسار الأساس من المتغير البيئي `VITE_BASE_PATH` داخل `vite.config.js` (مع قيمة افتراضية `'./'` لضمان عمل الأصول النسبية من أي مسار فرعي). يقوم ملف النشر `.github/workflows/deploy.yml` بتمرير `VITE_BASE_PATH=/${{ github.event.repository.name }}/` تلقائياً أثناء البناء حتى يعمل الموقع مباشرةً تحت `https://USERNAME.github.io/REPO/`.
+
+---
+
+## الحقوق والترخيص
+
+- صُممت الصوتيات إجرائياً بالكامل عبر **Web Audio API** بدون أي ملفات صوتية خارجية.
+- الخط المستخدم هو **Tajawal** مستضاف محلياً داخل `public/fonts/`.
+- المشروع مرخّص بموجب رخصة **MIT** — راجع ملف [LICENSE](./LICENSE).

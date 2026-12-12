@@ -1,0 +1,234 @@
+/* Real DOM/CSS fake webpage backgrounds rendered behind the gameplay canvas */
+
+.dom-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 28px 32px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* Level 1: Endless Registration Form */
+.theme-level-1 {
+  background: #f8fafc;
+  color: #334155;
+}
+
+.fake-form-sheet {
+  max-width: 640px;
+  margin: 14px auto 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 22px 24px;
+  opacity: 0.68;
+}
+
+.fake-form-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.fake-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fake-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  margin-bottom: 4px;
+}
+
+.fake-input-box {
+  height: 36px;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  background: #f1f5f9;
+}
+
+.fake-submit-ghost {
+  margin-top: 16px;
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1px dashed #64748b;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Level 2: Spammy Online Shop */
+.theme-level-2 {
+  background: #fffbeb;
+  color: #451a03;
+}
+
+.fake-shop-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 8px;
+  opacity: 0.72;
+}
+
+.fake-shop-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+  opacity: 0.62;
+}
+
+.fake-shop-card {
+  background: #ffffff;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.fake-shop-thumb {
+  height: 70px;
+  background: #fef3c7;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.fake-shop-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #b45309;
+}
+
+/* Level 3: 404 Page */
+.theme-level-3 {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.fake-404-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  opacity: 0.45;
+  text-align: center;
+}
+
+.fake-404-code {
+  font-family: var(--font-mono);
+  font-size: 96px;
+  font-weight: 700;
+  line-height: 1;
+  color: #64748b;
+}
+
+/* Level 4: Legacy Admin Panel */
+.theme-level-4 {
+  background: #eef2f7;
+  color: #1e293b;
+}
+
+.fake-admin-shell {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  height: 100%;
+  opacity: 0.65;
+}
+
+.fake-admin-sidebar {
+  background: #cbd5e1;
+  border-radius: 6px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fake-admin-nav-line {
+  height: 14px;
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+.fake-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  font-size: 13px;
+}
+
+.fake-admin-table th,
+.fake-admin-table td {
+  border: 1px solid #cbd5e1;
+  padding: 8px 10px;
+  text-align: right;
+}
+
+/* Level 5: DevTools Console */
+.theme-level-5 {
+  background: #0b1120;
+  color: #93c5fd;
+  font-family: var(--font-mono);
+}
+
+.fake-console-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0.52;
+  font-size: 14px;
+  direction: ltr;
+  text-align: left;
+}
+
+.fake-console-warn {
+  color: #fbbf24;
+}
+
+.fake-console-err {
+  color: #f87171;
+}
+
+/* Endless Mode: Shifting Browser Chaos */
+.theme-level-endless {
+  background: #172554;
+  color: #dbeafe;
+}
+
+.fake-endless-grid {
+  width: 100%;
+  height: 100%;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (max-width: 640px) {
+  .dom-backdrop {
+    padding: 14px;
+  }
+  .fake-form-grid,
+  .fake-shop-cards,
+  .fake-admin-shell {
+    grid-template-columns: 1fr;
+  }
+  .fake-admin-sidebar {
+    display: none;
+  }
+}
